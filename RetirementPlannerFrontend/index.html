@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Planner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        input[type="number"] {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-calculate {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-calculate:active {
+            transform: translateY(0);
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .result-value {
+            font-weight: 700;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .status-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .highlight {
+            color: #667eea;
+            font-size: 1.3em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏖️ Retirement Planner</h1>
+        <p class="subtitle">Plan your financial future with confidence</p>
+
+        <form id="retirementForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="currentAge">Current Age</label>
+                    <input type="number" id="currentAge" min="18" max="100" value="30" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="retirementAge">Desired Retirement Age</label>
+                    <input type="number" id="retirementAge" min="19" max="100" value="65" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="currentSavings">Current Savings ($)</label>
+                    <input type="number" id="currentSavings" min="0" value="10000" step="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="monthlyContribution">Monthly Contribution ($)</label>
+                    <input type="number" id="monthlyContribution" min="0" value="500" step="50" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="annualReturn">Expected Annual Return Rate (%)</label>
+                    <input type="number" id="annualReturn" min="0" max="100" value="7" step="0.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="desiredIncome">Desired Monthly Income in Retirement ($)</label>
+                    <input type="number" id="desiredIncome" min="0" value="4000" step="100" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-calculate">Calculate My Retirement</button>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Calculating your retirement plan...</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="results" id="results">
+            <div class="result-item">
+                <span class="result-label">Years to Retirement:</span>
+                <span class="result-value highlight" id="yearsToRetirement">-</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Projected Total Savings:</span>
+                <span class="result-value highlight" id="projectedSavings">-</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Estimated Monthly Income:</span>
+                <span class="result-value highlight" id="monthlyIncome">-</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Goal Status:</span>
+                <span class="result-value" id="goalStatus">-</span>
+            </div>
+            <div class="status-message" id="statusMessage"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api/retirement/calculate';
+
+        document.getElementById('retirementForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Hide previous results and errors
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('errorMessage').classList.remove('show');
+            
+            // Show loading
+            document.getElementById('loading').classList.add('show');
+
+            // Gather form data
+            const currentAge = parseInt(document.getElementById('currentAge').value);
+            const retirementAge = parseInt(document.getElementById('retirementAge').value);
+            const currentSavings = parseFloat(document.getElementById('currentSavings').value);
+            const monthlyContribution = parseFloat(document.getElementById('monthlyContribution').value);
+            const annualReturnRate = parseFloat(document.getElementById('annualReturn').value) / 100;
+            const desiredRetirementIncome = parseFloat(document.getElementById('desiredIncome').value);
+
+            // Prepare request payload
+            const requestData = {
+                currentAge,
+                retirementAge,
+                currentSavings,
+                monthlyContribution,
+                annualReturnRate,
+                desiredRetirementIncome
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestData)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Failed to calculate retirement plan');
+                }
+
+                // Display results
+                document.getElementById('yearsToRetirement').textContent = data.yearsToRetirement + ' years';
+                document.getElementById('projectedSavings').textContent = '$' + data.projectedSavings.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                document.getElementById('monthlyIncome').textContent = '$' + data.monthlyIncomeAtRetirement.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                document.getElementById('goalStatus').textContent = data.isOnTrack ? '✅ On Track' : '⚠️ Needs Attention';
+                
+                const statusMessageEl = document.getElementById('statusMessage');
+                statusMessageEl.textContent = data.message;
+                statusMessageEl.className = 'status-message ' + (data.isOnTrack ? 'status-success' : 'status-warning');
+
+                document.getElementById('results').classList.add('show');
+
+            } catch (error) {
+                const errorEl = document.getElementById('errorMessage');
+                errorEl.textContent = 'Error: ' + error.message;
+                errorEl.classList.add('show');
+            } finally {
+                // Hide loading
+                document.getElementById('loading').classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

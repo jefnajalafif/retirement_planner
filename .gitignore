@@ -1,0 +1,39 @@
+```
+# Build results
+bin/
+obj/
+out/
+
+# User-specific files
+.vs/
+.vscode/
+*.userprefs
+
+# Environment specific settings
+.env
+.env.local
+*.env.*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Dependency directories
+node_modules/
+packages/
+
+# Local configuration
+local.settings.json
+appsettings.Development.json
+
+# Docker
+.dockerignore
+!Dockerfile
+
+# Temporary files
+*.tmp
+*.temp
+```

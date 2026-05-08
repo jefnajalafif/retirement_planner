@@ -1,23 +1,106 @@
-# Retirement_planner
+# Retirement Planner Application
 
+A simple retirement planning application with a .NET Core backend and HTML/JavaScript frontend.
 
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/jefnaj/retirement_planner.git
-git branch -M main
-git push -uf origin main
+/workspace
+├── RetirementPlannerApi/          # .NET Core Backend
+│   ├── Controllers/
+│   │   └── RetirementController.cs
+│   ├── Models/
+│   │   └── RetirementModels.cs
+│   ├── Properties/
+│   │   └── launchSettings.json
+│   ├── Program.cs
+│   └── RetirementPlannerApi.csproj
+└── RetirementPlannerFrontend/     # HTML Frontend
+    └── index.html
+```
+
+## Features
+
+### Backend (.NET Core 8.0)
+- RESTful API endpoint for retirement calculations
+- CORS enabled for frontend communication
+- Compound interest calculations
+- 4% withdrawal rule for retirement income estimation
+- Input validation
+
+### Frontend (HTML/CSS/JavaScript)
+- Modern, responsive design with gradient styling
+- Real-time form validation
+- Interactive results display
+- Loading states and error handling
+- Success/warning status messages
+
+## How to Run
+
+### Prerequisites
+- .NET 8.0 SDK or later
+- A modern web browser
+
+### Step 1: Start the Backend API
+
+```bash
+cd /workspace/RetirementPlannerApi
+dotnet run
+```
+
+The API will start on `http://localhost:5000`
+
+### Step 2: Open the Frontend
+
+Open `/workspace/RetirementPlannerFrontend/index.html` in your web browser, or serve it using a local web server:
+
+```bash
+# Option 1: Using Python's built-in server
+cd /workspace/RetirementPlannerFrontend
+python -m http.server 8080
+
+# Then open http://localhost:8080 in your browser
+```
+
+## API Endpoint
+
+**POST** `/api/retirement/calculate`
+
+### Request Body
+```json
+{
+  "currentAge": 30,
+  "retirementAge": 65,
+  "currentSavings": 10000,
+  "monthlyContribution": 500,
+  "annualReturnRate": 0.07,
+  "desiredRetirementIncome": 4000
+}
+```
+
+### Response
+```json
+{
+  "yearsToRetirement": 35,
+  "projectedSavings": 1050000.00,
+  "monthlyIncomeAtRetirement": 3500.00,
+  "isOnTrack": false,
+  "message": "Warning! You may need to save more..."
+}
+```
+
+## Calculation Logic
+
+1. **Years to Retirement**: `retirementAge - currentAge`
+2. **Projected Savings**: Uses compound interest formula for both current savings and monthly contributions
+3. **Monthly Income**: Based on the 4% withdrawal rule (annual withdrawal = 4% of total savings)
+4. **Goal Status**: Compares projected monthly income against desired income
+
+## Notes
+
+- Annual return rate should be entered as a percentage (e.g., 7 for 7%)
+- The 4% rule is a common retirement planning guideline suggesting you can withdraw 4% of your savings annually
+- All monetary values are in USD
 ```
 
 ## Integrate with your tools
